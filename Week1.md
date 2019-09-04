@@ -38,3 +38,6 @@ We can use Postman to request the APIs and get the response.
 
 ![](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/1.png)
 ![](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/2.png)
+
+Example of how we can use CryptoCompare:
+https://github.com/cryptoqween/cryptoqween.github.io
