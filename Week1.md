@@ -3,7 +3,7 @@ Date: Sept 2 - Sept 6, 2019
 # Project backlog
   ## S1.1 Project Initialization
 ###        S1.1.1 Data Source Selection
-For this project, we need a data source in order to stream it into our Kafka. For this project, we are going to use real-time and historical stock data.  
+For this project, we need a data source in order to stream it into our Kafka. We are going to use real-time and historical stock data.  
 There are different APIs available in the market for getting stock data. [Aplha Vantage](https://www.alphavantage.co/) is one of them.
 
 For more details:
