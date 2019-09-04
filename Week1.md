@@ -27,7 +27,10 @@ There are different Kafka connectors provided by different vendors. Confluent is
 
 Alternatively, we have other options to write the custom connector. But this might take time. There is documentation for this https://docs.confluent.io/current/connect/devguide.html#developing-a-simple-connector.
 
+Also one example: https://github.com/pegerto/kafka-connect-http/blob/master/stock_price.json
+
 Finding the right and efficient connector or writing a custom connector will be a challenge for this project.
+
 
 ###        S1.1.3 Test Data Source
 We have to get the API keys before using these APIs. For personal use, it's free. All we need to do is signup.
