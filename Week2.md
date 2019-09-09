@@ -23,6 +23,11 @@ We can monitor real time data using UI of real time application.
 
 ## S1.2.2 Technology Stack
 ![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/4.png)
+These are the main technologies used in our project:
+1. Kafka
+2. Spark
+3. memSQL
+4. Tableau
 
 ## S1.2.3 System Components
 ![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/5.png)
