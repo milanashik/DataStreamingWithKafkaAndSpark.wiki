@@ -18,6 +18,12 @@ Transformation transform our data from one form to another. Some of transformati
 ### Database:
 We store our data persistently in database.
 
-Real time App:
+### Real time App:
 We can monitor real time data using UI of real time application.
+
+## S1.2.2 Technology Stack
+![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/4.png)
+
+## S1.2.3 System Components
+![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/5.png)
 
