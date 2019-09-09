@@ -49,3 +49,10 @@ https://www.guru99.com/what-is-tableau.html
 The following diagram shows the main components of the project and how they communicate with each other.
 ![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/5.png)
 
+We can connect the data source to Kafka topic using Kafka Connect. There are different connectors available in the market. Among different connector providers, Confluent is one of the popular one. One can go to their site and check for the connectors they need. 
+
+https://docs.confluent.io/current/connect/index.html
+
+https://www.confluent.io/connectors/
+
+
