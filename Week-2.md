@@ -1,1 +1,0 @@
-Date: Sept 9 - Sept 13
