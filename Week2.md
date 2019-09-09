@@ -30,5 +30,6 @@ These are the main technologies used in our project:
 4. Tableau
 
 ## S1.2.3 System Components
+The following diagram shows the main components of the project and how they communicate with each other.
 ![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/5.png)
 
