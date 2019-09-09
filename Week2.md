@@ -55,4 +55,8 @@ https://docs.confluent.io/current/connect/index.html
 
 https://www.confluent.io/connectors/
 
+Once we publish data to Kafka topic, we can use Apache's Spark form data transformation and analysis purpose. The data obtained from that will be saved to memSQL database. To connect memSQL database with spark, we have Spark Connector.
 
+https://docs.memsql.com/memsql-and-spark/v6.8/spark-connector/
+
+We can ingest data from database to Tableau by simply using their connector and visualize the data.
