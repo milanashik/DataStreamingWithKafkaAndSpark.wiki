@@ -1,1 +1,17 @@
 Date: Sept 9 - Sept 13,2019
+# Project Backlog
+## S1.2 Architectural Study
+
+### S1.2.1 Motivation
+The main motivation of this project is to implement system that is capable of streaming data, transform it, and analyze it in a real time. We are going to use data pipeline consisting different middleware components and following different pattern like messaging and publish subscribe.
+![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/3.png)
+
+### Data Source
+Data Sources are the producer of data for streaming process. Data source can be anything. We have discussed about our data source in more details in [Week1](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/wiki/Week1).
+
+### Message Queue
+Queues are in FIFO - First in First Out order. In messaging, we can send message i.e. put message in queue. We can receive message i.e. get message from the queue. Message queue is temporary message storage. I message queue architecture, there are producers and consumers. Producers are the one who create the messages and consumers are the one who receive the messages. Message queue provides asynchronous communications decoupling producer from consumer.
+
+### Data Transformation
+Transformation transform our data from one form to another.
+
