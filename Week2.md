@@ -13,5 +13,11 @@ Data Sources are the producer of data for streaming process. Data source can be 
 Queues are in FIFO - First in First Out order. In messaging, we can send message i.e. put message in queue. We can receive message i.e. get message from the queue. Message queue is temporary message storage. I message queue architecture, there are producers and consumers. Producers are the one who create the messages and consumers are the one who receive the messages. Message queue provides asynchronous communications decoupling producer from consumer.
 
 ### Data Transformation
-Transformation transform our data from one form to another.
+Transformation transform our data from one form to another. Some of transformation operations are like map, filter, count etc. Its very important tool for analytics purpose.
+
+### Database:
+We store our data persistently in database.
+
+Real time App:
+We can monitor real time data using UI of real time application.
 
