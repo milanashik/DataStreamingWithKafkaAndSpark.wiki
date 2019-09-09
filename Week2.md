@@ -25,10 +25,26 @@ We can monitor real time data using UI of real time application.
 ![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/4.png)
 These are the main technologies used in our project:
 1. Kafka
-2. Spark
-3. memSQL
-4. Tableau
 
+According to confluent, one of the platform provider for Apache Kafka:
+> Apache Kafka is a community distributed streaming platform capable of handling trillions of events a day. Initially conceived as a messaging queue, Kafka is based on an abstraction of a distributed commit log. 
+
+https://www.confluent.io/what-is-apache-kafka/
+
+2. Spark
+> Apache Spark™ is a unified analytics engine for large-scale data processing.
+
+https://spark.apache.org/
+
+3. memSQL
+> MemSQL is a distributed, relational database that handles both transactions and real-time analytics at scale. Querying is done through standard SQL drivers and syntax, leveraging a broad ecosystem of drivers and applications. 
+
+https://docs.memsql.com/
+
+4. Tableau
+> Tableau is a powerful and fastest growing data visualization tool used in the Business Intelligence Industry. It helps in simplifying raw data into the very easily understandable format.
+
+https://www.guru99.com/what-is-tableau.html
 ## S1.2.3 System Components
 The following diagram shows the main components of the project and how they communicate with each other.
 ![Data pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/5.png)
