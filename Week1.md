@@ -21,6 +21,7 @@ Documentation:
 https://min-api.cryptocompare.com/documentation
 
 _Date:9/16/2019_
+
 _For twitter:_
 _First we need to generate APIs keys. Apply here: https://apps.twitter.com for developer access. We have to follow the instructions provided by them._
 
@@ -37,6 +38,7 @@ Also one example: https://github.com/pegerto/kafka-connect-http/blob/master/stoc
 Finding the right and efficient connector or writing a custom connector will be a challenge for this project.
 
 _Date:9/16/2019_
+
 _For twitter:_
 _Confluent provides a connector._
 
@@ -53,5 +55,6 @@ Example of how we can use CryptoCompare:
 https://github.com/cryptoqween/cryptoqween.github.io
 
 _Date:9/16/2019_
+
 _Conclusion:_
 _First we are going to use Twitter as our data source._
