@@ -1,5 +1,5 @@
 ### Goal :
-This page will explain the data streaming with Kafka and Spark to analyze stocks project.
+This page will explain the data streaming with Kafka and Spark to analyze different data with different sources.
 
 ### The Data Pipeline
 ![Data Pipeline](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/3.png)
