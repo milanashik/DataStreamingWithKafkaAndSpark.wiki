@@ -11,12 +11,19 @@ The purpose of docker in our project is to make our applications setup easier, f
 
 ### How Docker Works
 Docker works like virtual machine but we don't have to set up whole virtual machine, instead only those individual components which application needs in order to operate. That's why docker is faster.
-
+![Difference between docker and VMs](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/6.png)
+_Src: https://www.docker.com/resources/what-container#/package_software_
 ### Installation
+The following installation instructions are for macOS.
 
-### Best Practices
+https://docs.docker.com/docker-for-mac/install/
 
+The instructions here are easy to follow and straight forward.
+This installation includes Kubernetes support as well. We will discuss more about Kubernetes in next week wiki.
+ 
 ### Suggestions
+Installing Portainer will make us easy to manage containers. https://www.portainer.io/
 
+Refer this link https://www.portainer.io/installation/ for installaion.
 ### References
 [1] https://opensource.com/resources/what-docker
