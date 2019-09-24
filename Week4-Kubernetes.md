@@ -37,6 +37,7 @@ https://github.com/vmware/octant#homebrew
 
 Start running Octant:
 `$ octant`
+![minikube](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/8.png)
 
 ### References
 [1] https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
