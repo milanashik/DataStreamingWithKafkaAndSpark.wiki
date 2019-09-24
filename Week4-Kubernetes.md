@@ -25,7 +25,22 @@ https://kubernetes.io/docs/tasks/tools/install-minikube/#install-minikube
 ![minikube](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/7.png)
 
 ### Suggestions:
-Like Portainer, we can install Octant for Kubernetes.
+
+
+Like Portainer, we can install Web UI (Dashboard) for Kubernetes. 
+
+https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
+
+To deploy it, run the following command:
+
+`kubectl apply -f https://raw.githubusercontent.com/kubernetes/dashboard/v2.0.0-beta4/aio/deploy/recommended.yaml`
+
+To start dashboard:
+`minikube dashboard`
+
+![minikube](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/9.png)
+
+Alternatively, we can also install Octant for Kubernetes.
 
 Octant is a tool for developers to understand how applications run on a Kubernetes cluster. It aims to be part of the developer's toolkit for gaining insight and approaching complexity found in Kubernetes. Octant offers a combination of introspective tooling, cluster navigation, and object management along with a plugin system to further extend its capabilities.
 
