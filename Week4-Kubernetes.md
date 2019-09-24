@@ -34,4 +34,8 @@ https://github.com/vmware/octant
 Installation:
 
 https://github.com/vmware/octant#homebrew
+
+Start running Octant:
+`$ octant`
+
 ### References
