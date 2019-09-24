@@ -27,7 +27,7 @@ https://kubernetes.io/docs/tasks/tools/install-minikube/#install-minikube
 ### Suggestions:
 
 
-Like Portainer, we can install Web UI (Dashboard) for Kubernetes. 
+Like Portainer, we can use Web UI (Dashboard) for Kubernetes. 
 
 https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/
 
