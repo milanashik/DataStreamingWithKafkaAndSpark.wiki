@@ -25,4 +25,13 @@ Install minikube
 https://kubernetes.io/docs/tasks/tools/install-minikube/#install-minikube
 
 ![minikube](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/7.png)
+
+### Suggestions:
+Like Portainer, we can install Octant for Kubernetes.
+
+https://github.com/vmware/octant
+
+Installation:
+
+https://github.com/vmware/octant#homebrew
 ### References
