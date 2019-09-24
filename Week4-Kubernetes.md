@@ -3,9 +3,7 @@ Date: 23 Sept - 27 Sept,2019
 ## S2.2 Kubernetes: Study and Installation
 
 ### Kubernetes Introduction
-
-### How Kubernetes work
-
+Kubernetes is a portable, extensible, open-source platform for managing containerized workloads and services, that facilitates both declarative configuration and automation. Kubernetes provides you with a framework to run distributed systems resiliently. It takes care of your scaling requirements, failover, deployment patterns, and more. [1]
 
 ### Installation
 After installation of docker, we have to install minikube. We follow the instructions from here.
@@ -39,3 +37,4 @@ Start running Octant:
 `$ octant`
 
 ### References
+[1] https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
