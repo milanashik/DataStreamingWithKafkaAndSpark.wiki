@@ -37,15 +37,13 @@ Start the Minikube cluster using hyperkit:
 `minikube start — vm-driver=hyperkit`
 
 Check status
-`Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ minikube status
-
+```
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ minikube status
 host: Running
-
 kubelet: Running
-
 apiserver: Running
-
-kubectl: Correctly Configured: pointing to minikube-vm at 192.168.99.100`
+kubectl: Correctly Configured: pointing to minikube-vm at 192.168.99.100
+```
 
 ### Suggestions:
 
