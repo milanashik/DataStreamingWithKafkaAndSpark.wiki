@@ -24,6 +24,29 @@ https://kubernetes.io/docs/tasks/tools/install-minikube/#install-minikube
 
 ![minikube](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/7.png)
 
+### Minikube & Docker Container Images
+Make sure you have installed:
+
+1. Docker: run docker command like `docker images` to verify
+
+2. minikube
+
+3. kubectl command-line tool
+
+Start the Minikube cluster using hyperkit:
+`minikube start — vm-driver=hyperkit`
+
+Check status
+`Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ minikube status
+
+host: Running
+
+kubelet: Running
+
+apiserver: Running
+
+kubectl: Correctly Configured: pointing to minikube-vm at 192.168.99.100`
+
 ### Suggestions:
 
 
