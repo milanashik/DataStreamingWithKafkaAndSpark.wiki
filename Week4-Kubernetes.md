@@ -34,8 +34,24 @@ Make sure you have installed:
 3. kubectl command-line tool
 
 Start the Minikube cluster using hyperkit:
-`minikube start — vm-driver=hyperkit`
+```
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ minikube start --vm-driver=hyperkit
+😄  minikube v1.3.1 on Darwin 10.14.6
+⚠️  Error checking driver version: exec: "docker-machine-driver-hyperkit": executable file not found in $PATH
 
+
+⚠️  Ignoring --vm-driver=hyperkit, as the existing "minikube" VM was created using the virtualbox driver.
+⚠️  To switch drivers, you may create a new VM using `minikube start -p <name> --vm-driver=hyperkit`
+⚠️  Alternatively, you may delete the existing VM using `minikube delete -p minikube`
+
+
+🏃  Using the running virtualbox "minikube" VM ...
+⌛  Waiting for the host to be provisioned ...
+🐳  Preparing Kubernetes v1.15.2 on Docker 18.09.8 ...
+🔄  Relaunching Kubernetes using kubeadm ... 
+⌛  Waiting for: apiserver proxy etcd scheduler controller dns
+🏄  Done! kubectl is now configured to use "minikube"
+```
 Check status
 ```
 Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ minikube status
