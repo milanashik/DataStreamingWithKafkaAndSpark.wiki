@@ -69,6 +69,21 @@ Dashboard
 minikube dashboard
 ```
 
+Make sure we are using the Minikube Docker daemon 
+`eval $(minikube docker-env)`
+
+
+### Test
+Run this command
+`kubectl run hello-minikube --image=k8s.gcr.io/echoserver:1.4 --port=808`0
+
+Exposing a service as a NodePort
+
+`kubectl expose deployment hello-minikube --type=NodePort`
+
+minikube makes it easy to open this exposed endpoint in your browser:
+
+`minikube service hello-minikube`
 ### Suggestions:
 
 
@@ -98,6 +113,16 @@ https://github.com/vmware/octant#homebrew
 Start running Octant:
 `$ octant`
 ![minikube](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/8.png)
+
+### Some command
+Stop your local cluster:
+
+`minikube stop`
+
+Delete your local cluster:
+
+`minikube delete`
+
 
 ### References
 [1] https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
