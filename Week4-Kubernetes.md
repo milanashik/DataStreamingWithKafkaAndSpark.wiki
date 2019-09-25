@@ -60,6 +60,14 @@ kubelet: Running
 apiserver: Running
 kubectl: Correctly Configured: pointing to minikube-vm at 192.168.99.100
 ```
+To set the context to use minikube:
+```
+kubectl config use-context minikube
+```
+Dashboard
+```
+minikube dashboard
+```
 
 ### Suggestions:
 
