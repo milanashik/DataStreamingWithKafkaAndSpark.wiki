@@ -23,7 +23,9 @@ This installation includes Kubernetes support as well. We will discuss more abou
  
 ### Suggestions
 Installing Portainer will make us easy to manage containers. https://www.portainer.io/
-
+```
+docker run -d -p 9000:9000 --restart always -v /var/run/docker.sock:/var/run/docker.sock -v /data:/data --name my-portainer portainer/portainer
+```
 Refer this link https://www.portainer.io/installation/ for installaion.
 ### References
 [1] https://opensource.com/resources/what-docker
