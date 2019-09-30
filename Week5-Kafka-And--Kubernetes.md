@@ -35,6 +35,41 @@ Milans-MacBook-Air:etc milanbhandari$ kubectl version --client
 Client Version: version.Info{Major:"1", Minor:"16", GitVersion:"v1.16.0", GitCommit:"2bd9643cee5b3b3a5ecbd3af49d09018f0773c77", GitTreeState:"clean", BuildDate:"2019-09-19T13:57:45Z", GoVersion:"go1.12.9", Compiler:"gc", Platform:"darwin/amd64"}
 ```
 
+```
+Milans-MacBook-Air:etc milanbhandari$ minikube start --vm-driver=hyperkit
+😄  minikube v1.4.0 on Darwin 10.14.6
+💾  Downloading driver docker-machine-driver-hyperkit:
+    > docker-machine-driver-hyperkit.sha256: 65 B / 65 B [---] 100.00% ? p/s 0s
+    > docker-machine-driver-hyperkit: 28.85 MiB / 28.85 MiB  100.00% 7.77 MiB p
+🔑  The 'hyperkit' driver requires elevated permissions. The following commands will be executed:
+
+    $ sudo chown root:wheel /Users/milanbhandari/.minikube/bin/docker-machine-driver-hyperkit 
+    $ sudo chmod u+s /Users/milanbhandari/.minikube/bin/docker-machine-driver-hyperkit 
+
+
+Password:
+💿  Downloading VM boot image ...
+    > minikube-v1.4.0.iso.sha256: 65 B / 65 B [--------------] 100.00% ? p/s 0s
+    > minikube-v1.4.0.iso: 135.73 MiB / 135.73 MiB [-] 100.00% 6.95 MiB p/s 20s
+🔥  Creating hyperkit VM (CPUs=2, Memory=2000MB, Disk=20000MB) ...
+🐳  Preparing Kubernetes v1.16.0 on Docker 18.09.9 ...
+💾  Downloading kubelet v1.16.0
+💾  Downloading kubeadm v1.16.0
+🚜  Pulling images ...
+🚀  Launching Kubernetes ... 
+⌛  Waiting for: apiserver proxy etcd scheduler controller dns
+🏄  Done! kubectl is now configured to use "minikube"
+
+Milans-MacBook-Air:etc milanbhandari$ kubectl version
+Client Version: version.Info{Major:"1", Minor:"16", GitVersion:"v1.16.0", GitCommit:"2bd9643cee5b3b3a5ecbd3af49d09018f0773c77", GitTreeState:"clean", BuildDate:"2019-09-19T13:57:45Z", GoVersion:"go1.12.9", Compiler:"gc", Platform:"darwin/amd64"}
+Server Version: version.Info{Major:"1", Minor:"16", GitVersion:"v1.16.0", GitCommit:"2bd9643cee5b3b3a5ecbd3af49d09018f0773c77", GitTreeState:"clean", BuildDate:"2019-09-18T14:27:17Z", GoVersion:"go1.12.9", Compiler:"gc", Platform:"linux/amd64"}
+```
+
+```
+Milans-MacBook-Air:etc milanbhandari$ kubectl get nodes
+NAME       STATUS   ROLES    AGE    VERSION
+minikube   Ready    master   5m9s   v1.16.0
+```
 https://helm.sh/docs/using_helm/#installing-helm
 
 Helm is an open source packaging tool that helps you install applications and services on Kubernetes.
