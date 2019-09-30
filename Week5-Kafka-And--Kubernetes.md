@@ -70,6 +70,26 @@ Milans-MacBook-Air:etc milanbhandari$ kubectl get nodes
 NAME       STATUS   ROLES    AGE    VERSION
 minikube   Ready    master   5m9s   v1.16.0
 ```
+
+
+```
+Milans-MacBook-Air:etc milanbhandari$ kubectl config use-context minikube
+Switched to context "minikube".
+Milans-MacBook-Air:etc milanbhandari$ 
+Milans-MacBook-Air:etc milanbhandari$ 
+Milans-MacBook-Air:etc milanbhandari$ minikube status
+host: Running
+kubelet: Running
+apiserver: Running
+kubectl: Correctly Configured: pointing to minikube-vm at 192.168.64.2
+Milans-MacBook-Air:etc milanbhandari$ 
+```
+
+```
+eval $(minikube docker-env)
+```
+
+
 https://helm.sh/docs/using_helm/#installing-helm
 
 Helm is an open source packaging tool that helps you install applications and services on Kubernetes.
