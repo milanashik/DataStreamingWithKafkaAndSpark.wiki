@@ -1,4 +1,4 @@
-Let's start from the beginning:
+Let's start from the beginning (fresh installation if not installed already):
 Check virtualization is enabled in BIOS in OSX / macOS
 ```
 Milans-MacBook-Air:etc milanbhandari$ sysctl -a | grep machdep.cpu.features | grep VMX
