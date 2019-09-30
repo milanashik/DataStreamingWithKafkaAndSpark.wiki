@@ -27,3 +27,6 @@ Installing Portainer will make us easy to manage containers. https://www.portain
 Refer this link https://www.portainer.io/installation/ for installaion.
 ### References
 [1] https://opensource.com/resources/what-docker
+
+Check this quick start of Confluent kafka:
+https://docs.confluent.io/current/quickstart/ce-docker-quickstart.html
