@@ -22,7 +22,7 @@ Install minikube
 
 https://kubernetes.io/docs/tasks/tools/install-minikube/#install-minikube
 
-![minikube](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/blob/master/screenshots/7.png)
+
 
 ### Minikube & Docker Container Images
 Make sure you have installed:
