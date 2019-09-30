@@ -85,3 +85,18 @@ melting-wasp-cp-zookeeper-0                        0/2     ContainerCreating   0
 ```
 
 We realized our pods are not in the ready state. This was because the ports were used by docker containers. So, we stopped the docker container first. Then we reset the helm.
+
+We got this error.
+```
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm ls
+Error: could not find a ready tiller pod
+```
+Solved it by:
+```
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ minikube addons disable registry-creds
+✅  "registry-creds" was successfully disabled
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm ls
+NAME        	REVISION	UPDATED                 	STATUS  	CHART               	APP VERSION	NAMESPACE
+melting-wasp	1       	Sun Sep 29 22:33:23 2019	DEPLOYED	cp-helm-charts-0.1.0	1.0        	default 
+```
+
