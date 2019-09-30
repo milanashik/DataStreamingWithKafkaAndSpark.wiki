@@ -73,5 +73,15 @@ melting-wasp	1       	Sun Sep 29 22:33:23 2019	DEPLOYED	cp-helm-charts-0.1.0	1.0
 ```
 
 ```
-
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ kubectl get pods
+NAME                                               READY   STATUS              RESTARTS   AGE
+hello-minikube-64c7df9db-ks94g                     1/1     Running             0          4d8h
+melting-wasp-cp-kafka-0                            0/2     ContainerCreating   0          4m24s
+melting-wasp-cp-kafka-connect-6d88f56f87-2p42r     0/2     ContainerCreating   0          4m25s
+melting-wasp-cp-kafka-rest-75d6fd7dfb-9nzjq        0/2     ContainerCreating   0          4m25s
+melting-wasp-cp-ksql-server-5fcf9c4b7f-rjxjh       0/2     ContainerCreating   0          4m25s
+melting-wasp-cp-schema-registry-69747847f9-cxzn5   0/2     ContainerCreating   0          4m25s
+melting-wasp-cp-zookeeper-0                        0/2     ContainerCreating   0          4m23s
 ```
+
+We realized our pods are not in the ready state. This was because the ports were used by docker containers. So, we stopped the docker container first. 
