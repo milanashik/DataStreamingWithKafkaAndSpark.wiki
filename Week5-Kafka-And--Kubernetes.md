@@ -31,7 +31,7 @@ zsh completions have been installed to:
 ==> Summary
 🍺  /usr/local/Cellar/kubernetes-helm/2.14.3: 51 files, 91.6MB
 ```
-
+From the tutorial: https://docs.confluent.io/current/installation/operator/co-deployment.html
 Create an RBAC service account.
 ```
 kubectl create serviceaccount tiller -n kube-system
@@ -43,4 +43,35 @@ kubectl create clusterrolebinding tiller --clusterrole=cluster-admin --serviceac
 Install Tiller with the service account enabled.
 ```
 helm init --service-account tiller
+```
+
+```
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm repo add confluent https://confluentinc.github.io/cp-helm-charts/
+"confluent" has been added to your repositories
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm repo update
+Hang tight while we grab the latest from your chart repositories...
+...Skip local chart repository
+...Successfully got an update from the "confluent" chart repository
+...Successfully got an update from the "confluentinc" chart repository
+...Successfully got an update from the "stable" chart repository
+Update Complete.
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm search cp-helm-charts
+NAME                       	CHART VERSION	APP VERSION	DESCRIPTION                           
+confluent/cp-helm-charts   	0.1.0        	1.0        	A Helm chart for Confluent Open Source
+confluentinc/cp-helm-charts	0.1.0        	1.0        	A Helm chart for Confluent Open Source
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm install confluent/cp-helm-charts
+NAME:   melting-wasp
+LAST DEPLOYED: Sun Sep 29 22:33:23 2019
+NAMESPACE: default
+STATUS: DEPLOYED
+```
+
+```
+Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm ls
+NAME        	REVISION	UPDATED                 	STATUS  	CHART               	APP VERSION	NAMESPACE
+melting-wasp	1       	Sun Sep 29 22:33:23 2019	DEPLOYED	cp-helm-charts-0.1.0	1.0        	default  
+```
+
+```
+
 ```
