@@ -1,4 +1,7 @@
 https://helm.sh/docs/using_helm/#installing-helm
+
+Helm is an open source packaging tool that helps you install applications and services on Kubernetes.
+
 ```
 Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ kubectl config current-context
 minikube
@@ -29,24 +32,15 @@ zsh completions have been installed to:
 🍺  /usr/local/Cellar/kubernetes-helm/2.14.3: 51 files, 91.6MB
 ```
 
+Create an RBAC service account.
 ```
-Milans-MacBook-Air:DataStreamingWithKafkaAndSpark milanbhandari$ helm init --history-max 200
-Creating /Users/milanbhandari/.helm 
-Creating /Users/milanbhandari/.helm/repository 
-Creating /Users/milanbhandari/.helm/repository/cache 
-Creating /Users/milanbhandari/.helm/repository/local 
-Creating /Users/milanbhandari/.helm/plugins 
-Creating /Users/milanbhandari/.helm/starters 
-Creating /Users/milanbhandari/.helm/cache/archive 
-Creating /Users/milanbhandari/.helm/repository/repositories.yaml 
-Adding stable repo with URL: https://kubernetes-charts.storage.googleapis.com 
-Adding local repo with URL: http://127.0.0.1:8879/charts 
-$HELM_HOME has been configured at /Users/milanbhandari/.helm.
-
-Tiller (the Helm server-side component) has been installed into your Kubernetes Cluster.
-
-Please note: by default, Tiller is deployed with an insecure 'allow unauthenticated users' policy.
-To prevent this, run `helm init` with the --tiller-tls-verify flag.
-For more information on securing your installation see: https://docs.helm.sh/using_helm/#securing-your-helm-installation
+kubectl create serviceaccount tiller -n kube-system
 ```
-brew install kubernetes-helm
+Bind the cluster-admin role to the service account.
+```
+kubectl create clusterrolebinding tiller --clusterrole=cluster-admin --serviceaccount kube-system:tiller
+```
+Install Tiller with the service account enabled.
+```
+helm init --service-account tiller
+```
