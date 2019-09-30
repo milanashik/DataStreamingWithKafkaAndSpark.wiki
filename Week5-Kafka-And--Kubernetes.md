@@ -84,4 +84,4 @@ melting-wasp-cp-schema-registry-69747847f9-cxzn5   0/2     ContainerCreating   0
 melting-wasp-cp-zookeeper-0                        0/2     ContainerCreating   0          4m23s
 ```
 
-We realized our pods are not in the ready state. This was because the ports were used by docker containers. So, we stopped the docker container first. 
+We realized our pods are not in the ready state. This was because the ports were used by docker containers. So, we stopped the docker container first. Then we reset the helm.
