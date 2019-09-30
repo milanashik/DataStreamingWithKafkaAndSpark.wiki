@@ -88,6 +88,24 @@ Milans-MacBook-Air:etc milanbhandari$
 ```
 eval $(minikube docker-env)
 ```
+Now, let's use a docker-compose file from confluent and deploy it in Kubernetes.
+
+### Kompose
+Kompose is a conversion tool for Docker Compose to container orchestrators such as Kubernetes.
+
+http://kompose.io/
+
+https://kubernetes.io/docs/tasks/configure-pod-container/translate-compose-kubernetes/
+
+Installation:
+```
+Milans-MacBook-Air:cp-all-in-one milanbhandari$ brew install kompose
+```
+
+
+
+
+
 
 
 https://helm.sh/docs/using_helm/#installing-helm
