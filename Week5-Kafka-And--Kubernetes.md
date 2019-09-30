@@ -1,3 +1,26 @@
+Let's start from the beginning:
+Check virtualization is enabled in BIOS in OSX / macOS
+```
+Milans-MacBook-Air:etc milanbhandari$ sysctl -a | grep machdep.cpu.features | grep VMX
+machdep.cpu.features: FPU VME DE PSE TSC MSR PAE MCE CX8 APIC SEP MTRR PGE MCA CMOV PAT PSE36 CLFSH DS ACPI MMX FXSR SSE SSE2 SS HTT TM PBE SSE3 PCLMULQDQ DTES64 MON DSCPL VMX SMX EST TM2 SSSE3 FMA CX16 TPR PDCM SSE4.1 SSE4.2 x2APIC MOVBE POPCNT AES PCID XSAVE OSXSAVE SEGLIM64 TSCTMR AVX1.0 RDRAND F16C
+```
+
+Install the following items:
+
+- docker for mac
+
+- VM Box
+
+- kubectl
+
+- minikube
+
+```
+brew update && brew install kubectl && brew cask install docker minikube virtualbox
+```
+This quick installation is obtained from https://gist.github.com/kevin-smets/b91a34cea662d0c523968472a81788f7.
+
+
 https://helm.sh/docs/using_helm/#installing-helm
 
 Helm is an open source packaging tool that helps you install applications and services on Kubernetes.
