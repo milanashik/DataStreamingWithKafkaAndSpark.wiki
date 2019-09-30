@@ -20,6 +20,20 @@ brew update && brew install kubectl && brew cask install docker minikube virtual
 ```
 This quick installation is obtained from https://gist.github.com/kevin-smets/b91a34cea662d0c523968472a81788f7.
 
+verify:
+```
+Milans-MacBook-Air:etc milanbhandari$ docker --version
+Docker version 19.03.2, build 6a30dfc
+Milans-MacBook-Air:etc milanbhandari$ docker-compose --version 
+docker-compose version 1.24.1, build 4667896b
+Milans-MacBook-Air:etc milanbhandari$ docker-machine --version
+docker-machine version 0.16.2, build bd45ab13
+Milans-MacBook-Air:etc milanbhandari$ minikube version
+minikube version: v1.4.0
+commit: 7969c25a98a018b94ea87d949350f3271e9d64b6
+Milans-MacBook-Air:etc milanbhandari$ kubectl version --client
+Client Version: version.Info{Major:"1", Minor:"16", GitVersion:"v1.16.0", GitCommit:"2bd9643cee5b3b3a5ecbd3af49d09018f0773c77", GitTreeState:"clean", BuildDate:"2019-09-19T13:57:45Z", GoVersion:"go1.12.9", Compiler:"gc", Platform:"darwin/amd64"}
+```
 
 https://helm.sh/docs/using_helm/#installing-helm
 
