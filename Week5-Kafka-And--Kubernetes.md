@@ -169,10 +169,48 @@ status: {}
 
 ``` 
 
+After updating every deployment.yaml file, run the following command
+```
+kubectl apply -f zookeeper-service.yaml
+kubectl apply -f broker-service.yaml
+kubectl apply -f schema-registry-service.yaml
+kubectl apply -f rest-proxy-service.yaml
+kubectl apply -f ksql-server-service.yaml
+kubectl apply -f control-center-service.yaml
+kubectl apply -f connect-service.yaml
+kubectl apply -f zookeeper-deployment.yaml
+kubectl apply -f broker-deployment.yaml
+kubectl apply -f schema-registry-deployment.yaml
+kubectl apply -f rest-proxy-deployment.yaml
+kubectl apply -f ksql-server-deployment.yaml
+kubectl apply -f schema-registry-deployment.yaml
+kubectl apply -f control-center-deployment.yaml
+kubectl apply -f connect-deployment.yaml
+kubectl apply -f ksql-cli-deployment.yaml
+kubectl apply -f connect-claim0-persistentvolumeclaim.yaml
+```
 
 
+To get information about space
+```
+Milans-MacBook-Air:cp-all-in-one milanbhandari$ minikube ssh
+                         _             _            
+            _         _ ( )           ( )           
+  ___ ___  (_)  ___  (_)| |/')  _   _ | |_      __  
+/' _ ` _ `\| |/' _ `\| || , <  ( ) ( )| '_`\  /'__`\
+| ( ) ( ) || || ( ) || || |\`\ | (_) || |_) )(  ___/
+(_) (_) (_)(_)(_) (_)(_)(_) (_)`\___/'(_,__/'`\____)
 
-
+$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.8G  430M  1.3G  25% /
+devtmpfs        907M     0  907M   0% /dev
+tmpfs           972M     0  972M   0% /dev/shm
+tmpfs           972M   30M  942M   4% /run
+tmpfs           972M     0  972M   0% /sys/fs/cgroup
+tmpfs           972M  280K  972M   1% /tmp
+/dev/vda1        17G  5.5G  9.8G  37% /mnt/vda1
+```
 
 
 
