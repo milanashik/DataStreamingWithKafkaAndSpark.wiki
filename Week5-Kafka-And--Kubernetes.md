@@ -102,6 +102,30 @@ Installation:
 Milans-MacBook-Air:cp-all-in-one milanbhandari$ brew install kompose
 ```
 
+Go to the directory that has .yml file and enter following command:
+```
+Milans-MacBook-Air:cp-all-in-one milanbhandari$ kompose convert
+WARN Unsupported depends_on key - ignoring        
+WARN Volume mount on the host "/Users/milanbhandari/Documents/GrandChallenge/jars" isn't supported - ignoring path on the host 
+INFO Kubernetes file "broker-service.yaml" created 
+INFO Kubernetes file "connect-service.yaml" created 
+INFO Kubernetes file "control-center-service.yaml" created 
+INFO Kubernetes file "ksql-server-service.yaml" created 
+INFO Kubernetes file "rest-proxy-service.yaml" created 
+INFO Kubernetes file "schema-registry-service.yaml" created 
+INFO Kubernetes file "zookeeper-service.yaml" created 
+INFO Kubernetes file "broker-deployment.yaml" created 
+INFO Kubernetes file "connect-deployment.yaml" created 
+INFO Kubernetes file "connect-claim0-persistentvolumeclaim.yaml" created 
+INFO Kubernetes file "control-center-deployment.yaml" created 
+INFO Kubernetes file "kafka-cryptocoin-deployment.yaml" created 
+INFO Kubernetes file "ksql-cli-deployment.yaml" created 
+INFO Kubernetes file "ksql-datagen-deployment.yaml" created 
+INFO Kubernetes file "ksql-server-deployment.yaml" created 
+INFO Kubernetes file "rest-proxy-deployment.yaml" created 
+INFO Kubernetes file "schema-registry-deployment.yaml" created 
+INFO Kubernetes file "zookeeper-deployment.yaml" created 
+```
 
 
 
