@@ -190,6 +190,7 @@ kubectl apply -f ksql-cli-deployment.yaml
 kubectl apply -f connect-claim0-persistentvolumeclaim.yaml
 ```
 
+Launch `minikube desktop` and see deployments, pods, and services there.
 
 To get information about space
 ```
@@ -217,6 +218,13 @@ tmpfs           972M  280K  972M   1% /tmp
 
 
 
+### Helm (Alternative way)
+
+We tried this as Confluent is suggesting to use it. Some reference sites for this:
+
+https://www.confluent.io/confluent-operator
+
+https://www.confluent.io/blog/getting-started-apache-kafka-kubernetes/
 
 https://helm.sh/docs/using_helm/#installing-helm
 
