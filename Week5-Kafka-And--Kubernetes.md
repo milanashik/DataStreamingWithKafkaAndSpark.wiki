@@ -127,6 +127,53 @@ INFO Kubernetes file "schema-registry-deployment.yaml" created
 INFO Kubernetes file "zookeeper-deployment.yaml" created 
 ```
 
+Modify all  deploment.yaml file from this list. It should look like (check bold texts which are modified one)
+```
+apiVersion: **apps/v1**
+kind: Deployment
+metadata:
+  annotations:
+    kompose.cmd: kompose convert
+    kompose.version: 1.18.0 ()
+  creationTimestamp: null
+  labels:
+    io.kompose.service: zookeeper
+  name: zookeeper
+spec:
+  replicas: 1
+  strategy: {}
+  **selector:**
+    **matchLabels:**
+      **io.kompose.service: zookeeper**
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        io.kompose.service: zookeeper
+    spec:
+      containers:
+      - env:
+        - name: ZOOKEEPER_CLIENT_PORT
+          value: "2181"
+        - name: ZOOKEEPER_TICK_TIME
+          value: "2000"
+        image: confluentinc/cp-zookeeper:5.3.0
+        name: zookeeper
+        ports:
+        - containerPort: 2181
+        resources: {}
+      hostname: zookeeper
+      restartPolicy: Always
+status: {}
+
+``` 
+
+
+
+
+
+
+
 
 
 
