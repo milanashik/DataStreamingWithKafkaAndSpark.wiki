@@ -129,7 +129,7 @@ INFO Kubernetes file "zookeeper-deployment.yaml" created
 
 Modify all  deploment.yaml file from this list. It should look like (check bold texts which are modified one)
 ```
-apiVersion: **apps/v1**
+apiVersion: apps/v1  //modified here
 kind: Deployment
 metadata:
   annotations:
@@ -142,9 +142,10 @@ metadata:
 spec:
   replicas: 1
   strategy: {}
-  **selector:**
-    **matchLabels:**
-      **io.kompose.service: zookeeper**
+ //added selector
+  selector:
+    matchLabels:
+      io.kompose.service: zookeeper
   template:
     metadata:
       creationTimestamp: null
