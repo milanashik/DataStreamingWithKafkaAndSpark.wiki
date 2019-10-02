@@ -190,7 +190,7 @@ kubectl apply -f ksql-cli-deployment.yaml
 kubectl apply -f connect-claim0-persistentvolumeclaim.yaml
 ```
 
-Launch `minikube desktop` and see deployments, pods, and services there.
+Launch `minikube dashboard` and see deployments, pods, and services there.
 
 To get information about space
 ```
