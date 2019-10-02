@@ -14,6 +14,8 @@ Install kubectl
 
 https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-with-homebrew-on-macos
 
+https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-on-linux
+
 Install a Hypervisor
 
 https://www.virtualbox.org/wiki/Downloads
