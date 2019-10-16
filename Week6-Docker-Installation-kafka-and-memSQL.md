@@ -1,4 +1,4 @@
-Date: Oct 14 - Oct 18
+Date: Oct 7 - Oct 11
 
 # Installation of Confluent Kafka:
 https://docs.confluent.io/current/quickstart/cos-docker-quickstart.html
