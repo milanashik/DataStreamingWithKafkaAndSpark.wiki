@@ -335,3 +335,10 @@ NAME        	REVISION	UPDATED                 	STATUS  	CHART               	APP
 melting-wasp	1       	Sun Sep 29 22:33:23 2019	DEPLOYED	cp-helm-charts-0.1.0	1.0        	default 
 ```
 So, instead wait for some time, the pod will restart its containers again.
+
+
+Important: This chart repo https://github.com/confluentinc/cp-helm-charts/issues/334 is outdated. And we got different issues to install this with Kubernetes
+
+https://github.com/confluentinc/cp-helm-charts/issues/336 
+
+For now, we are just using docker for our project.
