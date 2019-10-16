@@ -209,5 +209,6 @@ docker run -i --init \
     --name memsql-ciab \
     -e LICENSE_KEY=$LICENSE_KEY \
     -p 3306:3306 -p 8080:8080 \
+    -v memsql:/memsql \
     memsql/cluster-in-a-box
 ```
