@@ -198,3 +198,16 @@ Go to the directory where your docker-compose.yml file is and run the command:
 ```
 docker-compose up -d --build
 ```
+
+# Installing memSQL in docker
+Follow this link:
+
+https://docs.memsql.com/v6.8/guides/deploy-memsql/self-managed/memsql-tools/single-host/docker/step-1/
+
+```
+docker run -i --init \
+    --name memsql-ciab \
+    -e LICENSE_KEY=$LICENSE_KEY \
+    -p 3306:3306 -p 8080:8080 \
+    memsql/cluster-in-a-box
+```
