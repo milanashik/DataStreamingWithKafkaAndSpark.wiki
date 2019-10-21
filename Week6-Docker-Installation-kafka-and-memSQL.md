@@ -212,3 +212,47 @@ docker run -i --init \
     -v memsql:/memsql \
     memsql/cluster-in-a-box
 ```
+
+# Kafka Connector for twitter:
+For twitter: First, we need to generate APIs keys. Apply here: https://apps.twitter.com for developer access. We have to follow the instructions provided by them.
+
+Download Connector:
+
+https://www.confluent.io/hub/jcustenborder/kafka-connect-twitter
+
+Extract the folder, the lib folder inside contains all the jars files we need. Copy that file and paste in the location which is mapped to the container while installing Kafka connect. In our case it's
+`
+ volumes:
+      - /home/milan/Documents/DataStreamingWithKafkaAndSpark/jars:/etc/kafka-connect/jars
+`
+
+Create a json file and paste this:
+```
+{
+ "name": "twitter_source_connector",
+ "config": {
+   "connector.class": "com.github.jcustenborder.kafka.connect.twitter.TwitterSourceConnector",
+   "twitter.oauth.accessToken": "YOUR_TOKEN",
+   "twitter.oauth.consumerSecret": "SECRET_KEY",
+   "twitter.oauth.consumerKey": "CONSUMER_KEY",
+   "twitter.oauth.accessTokenSecret": "ACCESS_TOKEN_SECRET",
+   "kafka.delete.topic": "twitter_delete",
+   "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+   "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+   "value.converter.schemas.enable": false,
+   "key.converter.schemas.enable": false,
+   "kafka.status.topic": "twitter",
+   "process.deletes": true,
+   "filter.keywords": "wildcats, villanova university"
+ }
+}
+```
+Save this file as twitterSourceConnector.json.
+
+Goto command line and enter:
+```
+curl -d @twitterSourceConnector.json -H "Content-Type: application/json" -X POST http://localhost:8083/connectors
+```
+Replace @twitterSourceConnector.json with the directory of yours which contains that file.
+
+
