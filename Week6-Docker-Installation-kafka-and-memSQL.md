@@ -225,6 +225,7 @@ Extract the folder, the lib folder inside contains all the jars files we need. C
  volumes:
       - /home/milan/Documents/DataStreamingWithKafkaAndSpark/jars:/etc/kafka-connect/jars
 `
+Create a topic named 'twitter'. You can go to control center http://0.0.0.0:9021 and create one from there easily.
 
 Create a json file and paste this:
 ```
@@ -255,4 +256,15 @@ curl -d @twitterSourceConnector.json -H "Content-Type: application/json" -X POST
 ```
 Replace @twitterSourceConnector.json with the directory of yours which contains that file.
 
+# Test
+Create a kafka consumer that listens to the topic 'twitter' that you have created earlier.
+```
+docker-compose exec broker kafka-console-consumer --bootstrap-server localhost:29092 --topic twitter --from-beginning
+```
+Remember, you have to go to the directory which contains our docker-compose.yml file to run this command.
 
+If everythings is ok, we should see the data from twitter directly.
+```
+student@student-Latitude-E5250:~/Documents/examples/cp-all-in-one$ sudo docker-compose exec broker kafka-console-consumer --bootstrap-server localhost:29092 --topic twitter --from-beginning
+{"CreatedAt":1571701448000,"Id":1186427983432736769,"Text":"The Wildcats are leaving JF Webb with an 11-2 victory. We are back in action Wednesday at South Granville and Thursday we return home against Warren County. #BunnSoccer #hsotscores","Source":"<a href=\"http://twitter.com/download/iphone\" rel=\"nofollow\">Twitter for iPhone</a>","Truncated":true,"InReplyToStatusId":-1,"InReplyToUserId":-1,"InReplyToScreenName":null,"GeoLocation":null,"Place":null,"Favorited":false,"Retweeted":false,"FavoriteCount":0,"User":{"Id":1156947297399398400,"Name":"Bunn Wildcats F.C.","ScreenName":"BHSWildcatsFC","Location":"Bunn, NC","Description":"The official Twitter home of Bunn Wildcats Football Club. Representing both the mens’ and womens’ soccer teams at Bunn High School. #GoCatsGo","ContributorsEnabled":false,"ProfileImageURL":"http://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c_normal.jpg","BiggerProfileImageURL":"http://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c_bigger.jpg","MiniProfileImageURL":"http://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c_mini.jpg","OriginalProfileImageURL":"http://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c.jpg","ProfileImageURLHttps":"https://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c_normal.jpg","BiggerProfileImageURLHttps":"https://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c_bigger.jpg","MiniProfileImageURLHttps":"https://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c_mini.jpg","OriginalProfileImageURLHttps":"https://pbs.twimg.com/profile_images/1163601928091250688/OX6xKh0c.jpg","DefaultProfileImage":false,"URL":null,"Protected":false,"FollowersCount":68,"ProfileBackgroundColor":"F5F8FA","ProfileTextColor":"333333","ProfileLinkColor":"1DA1F2","ProfileSidebarFillColor":"DDEEF6","ProfileSidebarBorderColor":"C0DEED","ProfileUseBackgroundImage":true,"DefaultProfile":true,"ShowAllInlineMedia":false,"FriendsCount":28,"CreatedAt":1564672705000,"FavouritesCount":15,"UtcOffset":-1,"TimeZone":null,"ProfileBackgroundImageURL":"","ProfileBackgroundImageUrlHttps":"","ProfileBannerURL":"https://pbs.twimg.com/profile_banners/1156947297399398400/1565277444/web","ProfileBannerRetinaURL":"https://pbs.twimg.com/profile_banners/1156947297399398400/1565277444/web_retina","ProfileBannerIPadURL":"https://pbs.twimg.com/profile_banners/1156947297399398400/1565277444/ipad","ProfileBannerIPadRetinaURL":"https://pbs.twimg.com/profile_banners/1156947297399398400/1565277444/ipad_retina","ProfileBannerMobileURL":"https://pbs.twimg.com/profile_banners/1156947297399398400/1565277444/mobile","ProfileBannerMobileRetinaURL":"https://pbs.twimg.com/profile_banners/1156947297399398400/1565277444/mobile_retina","ProfileBackgroundTiled":false,"Lang":null,"StatusesCount":47,"GeoEnabled":false,"Verified":false,"Translator":false,"ListedCount":0,"FollowRequestSent":false,"WithheldInCountries":[]},"Retweet":false,"Contributors":[],"RetweetCount":0,"RetweetedByMe":false,"CurrentUserRetweetId":-1,"PossiblySensitive":false,"Lang":"en","WithheldInCountries":[],"HashtagEntities":[{"Text":"BunnSoccer","Start":157,"End":168},{"Text":"hsotscores","Start":169,"End":180}],"UserMentionEntities":[],"MediaEntities":[],"SymbolEntities":[],"URLEntities":[]}
+```
