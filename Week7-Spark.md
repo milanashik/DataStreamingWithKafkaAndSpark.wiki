@@ -28,5 +28,10 @@ sudo apt-get install openssh-client openssh-server
 ```
 After this, we tried again and it worked.
 
+# Maven Project
+We created a new java [kafkaspark project](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/tree/master/SparkKafka/kafkaspark) using Eclipse.
 
 
+
+
+ 
