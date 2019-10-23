@@ -31,6 +31,14 @@ After this, we tried again and it worked.
 # Maven Project
 We created a new java [kafkaspark project](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/tree/master/SparkKafka/kafkaspark) using Eclipse.
 
+### Some Reading
+https://spark.apache.org/docs/2.2.0/streaming-kafka-0-8-integration.html
+
+https://spark.apache.org/docs/latest/streaming-programming-guide.html#linking
+
+https://spark.apache.org/docs/2.2.0/structured-streaming-kafka-integration.html
+
+https://spark.apache.org/docs/latest/streaming-kafka-0-10-integration.html  (latest)
 
 
 
