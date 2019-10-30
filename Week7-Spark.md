@@ -234,7 +234,7 @@ We created another project but this time with python. We felt this method more e
 For the docker setup, we followed the following instructions:
 https://levelup.gitconnected.com/using-docker-and-pyspark-134cd4cab867
 
-When our container was ready and running, we opened the Jupyter Notebook (embedded in docker) and started coding. For coding sample, we referred from this link:
+When our container was ready and running, we opened the Jupyter Notebook (embedded in docker) and started coding. For code sample, we referred from this link:
 https://gist.github.com/rmoff/fb033086b285655ffe7f9ff0582dedbf
 ```
 import os
