@@ -226,6 +226,44 @@ public class StreamingJob {
 
 ```
 
+### PySpark and Docker Container
+We created another project but this time with python. We felt this method more easy to use and test.
+
+For the docker setup, we followed the following instructions:
+https://levelup.gitconnected.com/using-docker-and-pyspark-134cd4cab867
+
+When our container was ready and running, we opened the Jupyter Notebook (embedded in docker) and started coding. For coding sample, we referred from this link:
+https://gist.github.com/rmoff/fb033086b285655ffe7f9ff0582dedbf
+```
+import os
+os.environ['PYSPARK_SUBMIT_ARGS'] = '--packages org.apache.spark:spark-streaming-kafka-0-8_2.11:2.0.2 pyspark-shell'
+
+#    Spark
+from pyspark import SparkContext
+#    Spark Streaming
+from pyspark.streaming import StreamingContext
+#    Kafka
+from pyspark.streaming.kafka import KafkaUtils
+#    json parsing
+import json
+
+sc = SparkContext(appName="PythonSparkStreamingKafka")
+sc.setLogLevel("WARN")
+ssc = StreamingContext(sc, 10)
+
+kafkaStream = KafkaUtils.createDirectStream(ssc, ['twitter'], {'bootstrap.servers': '172.17.0.5:29092'})
+parsed = kafkaStream.map(lambda v: json.loads(v[1]))
+parsed.count().map(lambda x:'Tweets in this batch: %s' % x).pprint()
+authors_dstream = parsed.map(lambda tweet: tweet['User']['ScreenName'])
+author_counts = authors_dstream.countByValue()
+author_counts.pprint()
+
+ssc.start()
+ssc.awaitTermination()
+
+```
+
+
 ### Some Reading
 https://spark.apache.org/docs/2.2.0/streaming-kafka-0-8-integration.html
 
