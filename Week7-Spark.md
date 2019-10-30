@@ -156,7 +156,9 @@ We had to add dependencies in the pom.xml file. At first, we had some issues due
 </project>
 
 ```
-The source code: (This code is obtained from zoltan-nz's project: https://github.com/zoltan-nz/kafka-spark-project/blob/master/SparkStreamer/src/main/java/nz/zoltan/SparkStreamer.java for testing purpose)
+The source code: (This code is obtained from zoltan-nz's project: https://github.com/zoltan-nz/kafka-spark-project/blob/master/SparkStreamer/src/main/java/nz/zoltan/SparkStreamer.java for testing purpose). 
+
+> We had some trouble deciding the Kafka servers either using localhost with port 9092 or 29092. We tried different combinations and the one that worked for us was the container's IP address with port 9092 i.e. 172.17.0.5:9092. Also, we had to make sure that all these containers are on same network.
 ```
 /**
  * 
