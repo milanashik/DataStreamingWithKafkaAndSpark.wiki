@@ -1,6 +1,19 @@
 Date: Oct 21 - Oct 25, 2019
 
 # Spark Introduction
+Spark is distributed, data processing engine for batch and streaming modes. Spark supports Java, Python, R, and Scala. It has different libraries like SQL, machine learning, graph computation, and stream processing. Spark powers application to rapidly query, analyze the data and transform data at scale.
+
+### Use cases of spark: [2]
+* Data integration and ETL
+* Interactive analytics or business intelligence
+* High performance batch computation
+* Machine learning and advanced analytics
+* Real-time stream processing
+
+
+[1]https://jaceklaskowski.gitbooks.io/mastering-apache-spark/spark-overview.html#targetText=Spark%20aims%20at%20speed%2C%20ease,and%20interactive%20ad%20hoc%20queries.
+
+[2] https://mapr.com/blog/5-minute-guide-understanding-significance-apache-spark/
 
 # Spark Installation
 
