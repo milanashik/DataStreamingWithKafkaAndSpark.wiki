@@ -31,6 +31,201 @@ After this, we tried again and it worked.
 # Maven Project
 We created a new java [kafkaspark project](https://github.com/milanashik/DataStreamingWithKafkaAndSpark/tree/master/SparkKafka/kafkaspark) using Eclipse.
 
+We had to add dependencies in the pom.xml file. At first, we had some issues due to conflict in the version of spark, scala, and java. We used JDK 8 and the following pom.xml file to make it work.
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<groupId>com.grandChallenge.project</groupId>
+	<artifactId>kafkaspark</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<packaging>jar</packaging>
+
+	<name>kafkaspark</name>
+	<url>https://github.com/milanashik/DataStreamingWithKafkaAndSpark</url>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+	</properties>
+
+	<build>
+		<plugins>
+			<plugin>
+				<artifactId>maven-clean-plugin</artifactId>
+				<version>3.0.0</version>
+			</plugin>
+			<plugin>
+				<artifactId>maven-resources-plugin</artifactId>
+				<version>3.0.2</version>
+			</plugin>
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.7.0</version>
+				<configuration>
+					<source>1.8</source>
+					<target>1.8</target>
+				</configuration>
+			</plugin>
+			<plugin>
+				<artifactId>maven-jar-plugin</artifactId>
+				<version>3.0.2</version>
+				<configuration>
+					<archive>
+						<manifest>
+							<addClasspath>true</addClasspath>
+							<classpathPrefix>lib/</classpathPrefix>
+							<mainClass>com.grandChallenge.project.kafkaspark.StreaminJob</mainClass>
+							<addResourcesToClasspath>true</addResourcesToClasspath>
+						</manifest>
+					</archive>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>copy</id>
+						<phase>install</phase>
+						<goals>
+							<goal>copy-dependencies</goal>
+						</goals>
+						<configuration>
+							<outputDirectory>${project.build.directory}/lib</outputDirectory>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<artifactId>maven-install-plugin</artifactId>
+				<version>2.5.2</version>
+			</plugin>
+			<plugin>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<version>2.8.2</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-shade-plugin</artifactId>
+				<version>3.1.1</version>
+			</plugin>
+		</plugins>
+	</build>
+
+	<dependencies>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<version>4.12</version>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.spark</groupId>
+			<artifactId>spark-core_2.12</artifactId>
+			<version>2.4.4</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.spark</groupId>
+			<artifactId>spark-streaming_2.12</artifactId>
+			<version>2.4.4</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.spark</groupId>
+			<artifactId>spark-streaming-kafka-0-10_2.12</artifactId>
+			<version>2.4.4</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.spark</groupId>
+			<artifactId>spark-sql_2.12</artifactId>
+			<version>2.4.4</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.apache.spark</groupId>
+			<artifactId>spark-sql-kafka-0-10_2.12</artifactId>
+			<version>2.4.4</version>
+		</dependency>
+
+	</dependencies>
+
+</project>
+
+```
+The source code: (This code is obtained from zoltan-nz's project: https://github.com/zoltan-nz/kafka-spark-project/blob/master/SparkStreamer/src/main/java/nz/zoltan/SparkStreamer.java for testing purpose)
+```
+/**
+ * 
+ */
+package com.grandChallenge.project.kafkaspark;
+import java.util.regex.Pattern;
+
+import org.apache.spark.api.java.JavaSparkContext;
+import org.apache.spark.sql.Dataset;
+import org.apache.spark.sql.Row;
+import org.apache.spark.sql.SparkSession;
+import org.apache.spark.sql.streaming.StreamingQuery;
+import org.apache.spark.sql.streaming.StreamingQueryException;
+
+/**
+ * @author student
+ *
+ */
+public class StreamingJob {
+	public static JavaSparkContext sparkContext;
+	private static final Pattern SPACE = Pattern.compile(" ");
+	/**
+	 * 
+	 */
+	public StreamingJob() {
+		// TODO Auto-generated constructor stub
+	}
+	
+	/**
+	 * 
+	 */
+
+
+	/**
+	 * @param args
+	 * @throws InterruptedException 
+	 */
+	public static void main(String[] args) throws StreamingQueryException, InterruptedException {
+		StreamingJob streamJob = new StreamingJob();
+		streamJob.start();
+	}
+
+	private void start() throws StreamingQueryException, InterruptedException {
+		SparkSession spark = SparkSession
+			      .builder()
+			      .appName("SparkStreamer")
+			      .config("spark.master", "local")
+			      .getOrCreate();
+		
+		Dataset<Row> df = spark
+				  .readStream()
+				  .format("kafka")
+				  .option("kafka.bootstrap.servers", "172.17.0.5:9092")
+				  .option("subscribe", "twitter")
+				  .load();
+			//	df.selectExpr("CAST(key AS STRING)", "CAST(value AS STRING)");
+
+			    StreamingQuery query = df.writeStream()
+			      .outputMode("append")
+			      .format("console")
+			      .start();
+
+			    query.awaitTermination();
+	}
+
+}
+
+```
+
 ### Some Reading
 https://spark.apache.org/docs/2.2.0/streaming-kafka-0-8-integration.html
 
