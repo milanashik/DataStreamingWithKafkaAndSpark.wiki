@@ -106,3 +106,11 @@ for data in input_stream():
 
 log(b"End transform")
 ```
+For file server:
+```
+sudo npm install -g http-server
+Go to the directory you want to share:
+http-server -p 12345
+
+
+```
