@@ -240,7 +240,7 @@ public class StreamingJob {
 }
 
 ```
-
+Date: Oct 28 - Nov 1, 2019
 ### PySpark and Docker Container
 We created another project but this time with python. We felt this method more easy to use and test.
 
