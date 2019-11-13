@@ -1,4 +1,4 @@
-Date: Sept 3 - Sept 7
+Date: Nov 3 - Nov 7
 # Data Streaming
 
 ## From Kafka to memSQL:
